@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<title>AT&amp;T iPhone Purchase — Billing &amp; Promotion Audit</title>
+<style>
+  :root{
+    --bg:#0f1115; --card:#181b22; --card2:#1e222b; --line:#2a2f3a;
+    --fg:#e8eaf0; --muted:#9aa3b2; --accent:#4f9cf9; --good:#3ecf8e; --warn:#f5a623; --bad:#ef4444;
+    --mono:'Cascadia Code',ui-monospace,Menlo,Consolas,monospace;
+    --r:12px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;background:var(--bg);color:var(--fg);
+    font:15px/1.6 system-ui,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;
+  }
+  header{padding:max(18px,env(safe-area-inset-top)) 18px 0;max-width:1060px;margin:0 auto;}
+  h1{font-size:19px;margin:0 0 4px;letter-spacing:.2px;}
+  .sub{color:var(--muted);font-size:12.5px;line-height:1.5;margin-bottom:14px;}
+
+  .statrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;max-width:1060px;margin:0 auto 14px;padding:0 18px;}
+  .stat{background:linear-gradient(180deg,var(--card),rgba(24,27,34,.6));border:1px solid var(--line);
+        border-radius:var(--r);padding:12px 14px;}
+  .stat b{display:block;font-size:21px;font-weight:700;letter-spacing:.3px;font-family:var(--mono);}
+  .stat span{color:var(--muted);font-size:11.5px;line-height:1.35;display:block;margin-top:2px;}
+  .stat.g b{color:var(--good)} .stat.w b{color:var(--warn)} .stat.b b{color:var(--bad)}
+
+  nav{display:flex;gap:2px;padding:0 14px;border-bottom:1px solid var(--line);
+      overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5;
+      background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);
+      max-width:1060px;margin:0 auto;}
+  nav::-webkit-scrollbar{display:none}
+  nav button{flex:none;background:none;border:none;color:var(--muted);padding:11px 14px;font-size:13.5px;
+             cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;
+             transition:color .2s,border-color .2s;min-height:44px;font-weight:500;}
+  nav button.on{color:var(--fg);border-bottom-color:var(--accent);font-weight:600;}
+
+  main{padding:18px 18px calc(60px + env(safe-area-inset-bottom));max-width:1060px;margin:0 auto;}
+  section{display:none;}
+  section.on{display:block;}
+
+  h2{font-size:16px;margin:4px 0 10px;}
+  h3{font-size:13px;margin:22px 0 8px;color:var(--accent);text-transform:uppercase;letter-spacing:.6px;}
+
+  .tbl{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 16px;}
+  .tbl th,.tbl td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top;}
+  .tbl th{background:var(--card2);color:var(--muted);font-weight:600;}
+  .tbl tr:nth-child(even) td{background:rgba(255,255,255,.015);}
+  .num{font-family:var(--mono);font-size:12.5px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 15px;margin:10px 0;font-size:13.5px;}
+  .badge{display:inline-block;font-size:11px;border-radius:20px;padding:2px 9px;font-weight:650;letter-spacing:.2px;}
+  .b-ok{background:rgba(62,207,142,.15);color:var(--good);}
+  .b-warn{background:rgba(245,166,35,.15);color:var(--warn);}
+  .b-bad{background:rgba(239,68,68,.15);color:var(--bad);}
+  .b-info{background:rgba(79,156,249,.15);color:var(--accent);}
+  code{font-family:var(--mono);font-size:12.5px;background:var(--card2);padding:1px 5px;border-radius:4px;}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>AT&amp;T 4-Line iPhone Purchase — Case &amp; Billing Tracker</h1>
+  <div class="sub">
+    Account <code>****7290</code> (4 Lines Activated Jul 17, 2026) · Replacement Order <code>56-812000074994457</code> · Audited through Bill #3 (Oct 14, 2026)
+  </div>
+</header>
+
+<div class="statrow">
+  <div class="stat b">
+    <b>$239.54</b>
+    <span>Direct Bill Overcharges ($99.54 Plan Diff + $140 Activation Fees)</span>
+  </div>
+  <div class="stat w">
+    <b>$200.00</b>
+    <span>BJ's AMEX Reward Shortfall ($250×4 shown vs $300×4 promised)</span>
+  </div>
+  <div class="stat b">
+    <b>$800.00</b>
+    <span>Promised $200/line Bill Credits ($5.56/mo × 36) Not Yet Posting</span>
+  </div>
+  <div class="stat w">
+    <b>$1,400.00</b>
+    <span>$350/line Trade-In Promo Credits (~$9.72/mo × 36) Not Yet Posting</span>
+  </div>
+  <div class="stat g">
+    <b>$600.00</b>
+    <span>Switcher Promo ($150/line, -$4.17/mo) Active &amp; Posting (3/36)</span>
+  </div>
+</div>
+
+<nav>
+  <button class="on" onclick="showTab('overview', this)">Overview &amp; Promos</button>
+  <button onclick="showTab('bills', this)">Bill-by-Bill Audit</button>
+  <button onclick="showTab('timeline', this)">Timeline &amp; Chats</button>
+  <button onclick="showTab('actions', this)">Action List &amp; Dispute</button>
+  <button onclick="showTab('repos', this)">Repos &amp; Files</button>
+</nav>
+
+<main>
+  <!-- TAB 1: OVERVIEW -->
+  <section id="overview" class="on">
+    <h2>Promised Promotions vs. Actual Billing (Through Oct 14, 2026 Bill #3)</h2>
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Promotion / Billing Item</th>
+          <th>Written AT&amp;T Promise</th>
+          <th>Status on Bill #3 (Oct 14, 2026)</th>
+          <th>Discrepancy / Owed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>1. BJ's AMEX Reward Cards</b><br><span class="badge b-warn">CALL / ESCALATE</span></td>
+          <td><b>$300/line ($1,200 total)</b> under BJ's Member Offer. Confirmed by Sean Eddrick (Jul 9) and Agent 1 (Sep 17: "it shows here $300... do not redeem the $250").</td>
+          <td>Reward Center shows only <b>$250/line ($1,000 total)</b> tied to Jul 17 activation date (delayed because AT&amp;T's own verification error cancelled the Jul 2 order).</td>
+          <td class="num"><b>$200.00</b><br>($50 × 4 lines)</td>
+        </tr>
+        <tr>
+          <td><b>2. Additional $200/line Bill Credit</b><br><span class="badge b-bad">MISSING ON BILL 3</span></td>
+          <td><b>$200/line over 36 mos (~$5.56/line/mo, $800 total)</b> promised by Sean Eddrick (Jul 9) on top of all promos for order cancellation inconvenience. Noted on account Sep 17.</td>
+          <td><b>$0.00 posted</b> across Bill #1 (Aug 14), Bill #2 (Sep 14), and Bill #3 (Oct 14 — Installment 3 of 36).</td>
+          <td class="num"><b>$800.00</b><br>($22.22/mo total; $66.67 missed in mos 1–3)</td>
+        </tr>
+        <tr>
+          <td><b>3. Value 2.0 ($30) vs Premium 2.0 ($50) Overcharge</b><br><span class="badge b-bad">DENIED BY SUPV</span></td>
+          <td>Quoted <b>Value 2.0 ($30/mo w/ AutoPay)</b> on all 4 lines (Jul 9). Sean mistakenly placed lines <code>3372</code> &amp; <code>4420</code> on <b>Premium 2.0 ($50/mo)</b> from Jul 17.</td>
+          <td>Switched to Value 2.0 on Sep 17. Bill #3 only credited <b>-$9.34/line (-$18.68 total)</b> because AT&amp;T credited Premium w/ AutoPay (-$46.67) but charged partial Value <i>without</i> AutoPay (+$37.33). Supervisor Mathew denied Jul 17–Sep 16 refund.</td>
+          <td class="num"><b>$98.66 base</b><br>(+$0.88 taxes = <b>$99.54</b>)</td>
+        </tr>
+        <tr>
+          <td><b>4. Activation Fee Waiver (4 × $35)</b><br><span class="badge b-bad">UNCREDITED ON BILLS</span></td>
+          <td>BJ's rep &amp; Sean Eddrick (Jul 9) promised all four <b>$35 activation fees ($140)</b> would be waived once billed.</td>
+          <td>Charged $140 on Bill #1. Agent 1 (Sep 17) claimed two $70 credits posted Jul 17 / Aug 22, <b>but no $70 or $140 credit appears on Bill #1, Bill #2, or Bill #3</b>.</td>
+          <td class="num"><b>$140.00</b><br>($35 × 4 lines)</td>
+        </tr>
+        <tr>
+          <td><b>5. Trade-In Credits ($95 upfront + $350 promo)</b><br><span class="badge b-warn">MONTHLY MISSING</span></td>
+          <td>4 phones traded in-store Jul 17: <b>$95/line one-time</b> ($380) + <b>$350/line over 36 mos</b> (~$9.72/line/mo, confirmed intact on Value 2.0 by Frank &amp; Mathew Sep 18).</td>
+          <td>One-time <b>-$380.00</b> (4 × -$95) posted Jul 18 on Bill #1 ✅. However, <b>no monthly $9.72 device credits</b> appear on Bill #1, #2, or #3.</td>
+          <td class="num"><b>$350/line</b><br>(~$9.72/line/mo × 36 mos)</td>
+        </tr>
+        <tr>
+          <td><b>6. Switcher Promo ($150/line)</b><br><span class="badge b-ok">ACTIVE (3 OF 36)</span></td>
+          <td><b>$150/line over 36 mos (-$4.17/line/mo)</b> switcher bill credit.</td>
+          <td>Posting properly on all 4 lines: <b>-$16.68</b> (Bill #1), <b>-$16.67</b> (Bill #2), <b>-$16.68</b> (Bill #3 — 3 of 36).</td>
+          <td class="num">$0.00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>4 Wireless Lines on Account ****7290</h3>
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Line</th>
+          <th>Device</th>
+          <th>Installment ID</th>
+          <th>Financed / Monthly</th>
+          <th>Remaining (After 3/36)</th>
+          <th>Plan (Jul 17–Sep 16)</th>
+          <th>Plan (Sep 17+)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">***-***-1996</td>
+          <td>iPhone Air 256GB (Light Gold)</td>
+          <td class="num">250000051875940</td>
+          <td class="num">$999.99 ($27.78/mo)</td>
+          <td class="num">$916.65</td>
+          <td>Value 2.0 ($30)</td>
+          <td>Value 2.0 ($30)</td>
+        </tr>
+        <tr>
+          <td class="num">***-***-3372</td>
+          <td>iPhone 17 Pro 256GB (Silver)</td>
+          <td class="num">250000051875938</td>
+          <td class="num">$1,099.99 ($30.56/mo)</td>
+          <td class="num">$1,008.31</td>
+          <td><span class="badge b-bad">Premium 2.0 ($50)</span></td>
+          <td><span class="badge b-ok">Value 2.0 ($30)</span></td>
+        </tr>
+        <tr>
+          <td class="num">***-***-0285</td>
+          <td>iPhone 17 Pro 256GB (Cosmic Orange)</td>
+          <td class="num">250000051875937</td>
+          <td class="num">$1,099.99 ($30.56/mo)</td>
+          <td class="num">$1,008.31</td>
+          <td>Value 2.0 ($30)</td>
+          <td>Value 2.0 ($30)</td>
+        </tr>
+        <tr>
+          <td class="num">***-***-4420</td>
+          <td>iPhone Air 256GB (Space Black)</td>
+          <td class="num">250000051875939</td>
+          <td class="num">$999.99 ($27.78/mo)</td>
+          <td class="num">$916.65</td>
+          <td><span class="badge b-bad">Premium 2.0 ($50)</span></td>
+          <td><span class="badge b-ok">Value 2.0 ($30)</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- TAB 2: BILLS -->
+  <section id="bills">
+    <h2>Bill-by-Bill Financial Audit (Bills #1 – #3)</h2>
+
+    <div class="card">
+      <b>Why Bill #3's Prorated Credit Was Short by $21.32:</b><br>
+      On Bill #2 (Sep 14), lines <code>3372</code> and <code>4420</code> were billed in advance for <code>Sep 15 – Oct 14</code> on Premium 2.0 at <b>$50.00/line</b> (which includes the $10 AutoPay discount off $60). When switched to Value 2.0 on Sep 17 (28 of 30 days remaining in cycle), Bill #3 credited <code>28/30 × $50.00 = -$46.67</code>, but re-billed the 28 days of Value 2.0 at the <b>un-discounted $40 rate</b> (<code>28/30 × $40.00 = +$37.33</code> instead of <code>28/30 × $30.00 = +$28.00</code>), yielding only <b>-$9.34/line (-$18.68 total)</b> instead of <b>-$20.00/line (-$40.00 total)</b>.
+    </div>
+
+    <h3>Bill #1 — Issued Aug 14, 2026 ($661.11 Charges − $380.00 Trade-In Credits = $281.11 Paid Sep 3)</h3>
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Line</th>
+          <th>Activation Fee</th>
+          <th>Partial Plan (Jul 17–Aug 14)</th>
+          <th>Switcher (1/36)</th>
+          <th>Roaming</th>
+          <th>Advance Plan (Aug 15–Sep 14)</th>
+          <th>Equipment (1/36)</th>
+          <th>Fees &amp; Taxes</th>
+          <th>Line Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">***-***-1996</td>
+          <td class="num">$35.00</td>
+          <td class="num">$37.33 (Value)</td>
+          <td class="num">-$4.17</td>
+          <td class="num">$0.00</td>
+          <td class="num">$30.00 (Value)</td>
+          <td class="num">$27.78</td>
+          <td class="num">$17.58</td>
+          <td class="num"><b>$143.52</b></td>
+        </tr>
+        <tr>
+          <td class="num">***-***-3372</td>
+          <td class="num">$35.00</td>
+          <td class="num" style="color:var(--bad)"><b>$56.00 (Prem)</b></td>
+          <td class="num">-$4.17</td>
+          <td class="num">$3.37</td>
+          <td class="num" style="color:var(--bad)"><b>$50.00 (Prem)</b></td>
+          <td class="num">$30.56</td>
+          <td class="num">$17.87</td>
+          <td class="num"><b>$188.63</b></td>
+        </tr>
+        <tr>
+          <td class="num">***-***-0285</td>
+          <td class="num">$35.00</td>
+          <td class="num">$37.33 (Value)</td>
+          <td class="num">-$4.17</td>
+          <td class="num">$0.18</td>
+          <td class="num">$30.00 (Value)</td>
+          <td class="num">$30.56</td>
+          <td class="num">$17.58</td>
+          <td class="num"><b>$146.48</b></td>
+        </tr>
+        <tr>
+          <td class="num">***-***-4420</td>
+          <td class="num">$35.00</td>
+          <td class="num" style="color:var(--bad)"><b>$56.00 (Prem)</b></td>
+          <td class="num">-$4.17</td>
+          <td class="num">$0.00</td>
+          <td class="num" style="color:var(--bad)"><b>$50.00 (Prem)</b></td>
+          <td class="num">$27.78</td>
+          <td class="num">$17.87</td>
+          <td class="num"><b>$182.48</b></td>
+        </tr>
+        <tr>
+          <td><b>Total</b></td>
+          <td class="num"><b>$140.00</b></td>
+          <td class="num"><b>$186.66</b></td>
+          <td class="num"><b>-$16.68</b></td>
+          <td class="num"><b>$3.55</b></td>
+          <td class="num"><b>$160.00</b></td>
+          <td class="num"><b>$116.68</b></td>
+          <td class="num"><b>$70.90</b></td>
+          <td class="num"><b>$661.11</b></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Bill #2 — Issued Sep 14, 2026 ($287.39 Paid Oct 3 via AutoPay)</h3>
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Line</th>
+          <th>Switcher (2/36) &amp; Activity</th>
+          <th>Advance Plan (Sep 15–Oct 14)</th>
+          <th>Equipment (2/36)</th>
+          <th>Fees &amp; Taxes</th>
+          <th>Line Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">***-***-1996</td>
+          <td class="num">-$4.17</td>
+          <td class="num">$30.00 (Value)</td>
+          <td class="num">$27.78</td>
+          <td class="num">$6.77</td>
+          <td class="num"><b>$60.38</b></td>
+        </tr>
+        <tr>
+          <td class="num">***-***-3372</td>
+          <td class="num">-$4.17 + $0.01 = -$4.16</td>
+          <td class="num" style="color:var(--bad)"><b>$50.00 (Prem)</b></td>
+          <td class="num">$30.56</td>
+          <td class="num">$6.92</td>
+          <td class="num"><b>$83.32</b></td>
+        </tr>
+        <tr>
+          <td class="num">***-***-0285</td>
+          <td class="num">-$4.17</td>
+          <td class="num">$30.00 (Value)</td>
+          <td class="num">$30.56</td>
+          <td class="num">$6.77</td>
+          <td class="num"><b>$63.16</b></td>
+        </tr>
+        <tr>
+          <td class="num">***-***-4420</td>
+          <td class="num">-$4.17</td>
+          <td class="num" style="color:var(--bad)"><b>$50.00 (Prem)</b></td>
+          <td class="num">$27.78</td>
+          <td class="num">$6.92</td>
+          <td class="num"><b>$80.53</b></td>
+        </tr>
+        <tr>
+          <td><b>Total</b></td>
+          <td class="num"><b>-$16.67</b></td>
+          <td class="num"><b>$160.00</b></td>
+          <td class="num"><b>$116.68</b></td>
+          <td class="num"><b>$27.38</b></td>
+          <td class="num"><b>$287.39</b></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Bill #3 — Issued Oct 14, 2026 ($228.24 Scheduled Nov 3 via AutoPay)</h3>
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Line</th>
+          <th>Switcher (3/36)</th>
+          <th>Plan Change Proration (Sep 17–Oct 14)</th>
+          <th>Advance Plan (Oct 15–Nov 14)</th>
+          <th>Equipment (3/36)</th>
+          <th>Fees &amp; Taxes</th>
+          <th>Line Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">***-***-1996</td>
+          <td class="num">-$4.17</td>
+          <td class="num">$0.00</td>
+          <td class="num">$30.00 (Value)</td>
+          <td class="num">$27.78</td>
+          <td class="num">$6.78</td>
+          <td class="num"><b>$60.39</b></td>
+        </tr>
+        <tr>
+          <td class="num">***-***-3372</td>
+          <td class="num">-$4.17</td>
+          <td class="num" style="color:var(--warn)"><b>-$46.67 + $37.33 = -$9.34</b></td>
+          <td class="num">$30.00 (Value)</td>
+          <td class="num">$30.56</td>
+          <td class="num">$6.68</td>
+          <td class="num"><b>$53.73</b></td>
+        </tr>
+        <tr>
+          <td class="num">***-***-0285</td>
+          <td class="num">-$4.17</td>
+          <td class="num">$0.00</td>
+          <td class="num">$30.00 (Value)</td>
+          <td class="num">$30.56</td>
+          <td class="num">$6.78</td>
+          <td class="num"><b>$63.17</b></td>
+        </tr>
+        <tr>
+          <td class="num">***-***-4420</td>
+          <td class="num">-$4.17</td>
+          <td class="num" style="color:var(--warn)"><b>-$46.67 + $37.33 = -$9.34</b></td>
+          <td class="num">$30.00 (Value)</td>
+          <td class="num">$27.78</td>
+          <td class="num">$6.68</td>
+          <td class="num"><b>$50.95</b></td>
+        </tr>
+        <tr>
+          <td><b>Total</b></td>
+          <td class="num"><b>-$16.68</b></td>
+          <td class="num"><b>-$18.68</b></td>
+          <td class="num"><b>$120.00</b></td>
+          <td class="num"><b>$116.68</b></td>
+          <td class="num"><b>$26.92</b></td>
+          <td class="num"><b>$228.24</b></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- TAB 3: TIMELINE -->
+  <section id="timeline">
+    <h2>Chronological Case Timeline &amp; Verbatim Promises</h2>
+    <div class="card">
+      <b>2026-07-02 — Original Order Placed (`23-794419352644738`)</b><br>
+      4 lines ordered under BJ's Member Offer ($300 AMEX per line) + Capital One Shopping cashback ($381.06 sales tax paid). Held &amp; cancelled due to AT&amp;T verification system error.
+    </div>
+    <div class="card">
+      <b>2026-07-09 — Replacement Order (`56-812000074994457`) with Agent Sean Eddrick</b><br>
+      • <i>"Also on the top of this I will give you a $200 reward credit on each line amounting $800 reward credit for the inconvenience it have cost you... applied evenly for 36 months."</i><br>
+      • <i>"This will be added on the same plan: AT&amp;T Value 2.0... Your new line/plan will cost $30 with autopay and installment of $27.78 for iPhone Air and $30.56 for iPhone 17 Pro each before trade in promotion."</i><br>
+      • <i>"Plus the $800 switcher promotion, $300 AMEX and $200 Bill in credit for each line"</i><br>
+      • <i>"once the activation fee is generated on your bill feel free to contact us back to dispute it and we will look option for you to waive the charge... I already notate your account regarding this"</i>
+    </div>
+    <div class="card">
+      <b>2026-07-17 — Activation &amp; In-Store Trade-Ins Completed</b><br>
+      All 4 phones activated on Account <code>****7290</code>; 4 trade-in phones turned in at AT&amp;T store (one-time $95×4 = $380 posted Jul 18). Lines <code>3372</code> and <code>4420</code> were mistakenly activated on Premium 2.0 ($50/mo) instead of Value 2.0 ($30/mo).
+    </div>
+    <div class="card">
+      <b>2026-09-04 — Chat with Agent Crystal (11:10–11:19 PM ET)</b><br>
+      Requested $140 activation-fee reversal, promo review, and Premium→Value plan correction. Crystal replied <i>"I'll be now working on the bill account correction"</i> before the chat session reset.
+    </div>
+    <div class="card">
+      <b>2026-09-17 to 09-18 — 3.5-Hour Chat with Agent 1, Agent 2 (Frank), and Supervisor Mathew</b><br>
+      • <b>Agent 1 on BJ's $300 AMEX Cards:</b> <i>"Upon checking, first let me address the BJ's $300 AMEX reward card... Yes, it is for each per line as per checking my resources... Regarding that, it shows here $300... Do not redeem the $250 — better to call our reward center first."</i><br>
+      • <b>Agent 1 on $200/line ($5.56/mo) Credits:</b> <i>"I've made sure to add a note to your account so the next person you speak with will be fully aware of the $200 bill credits for each line."</i><br>
+      • <b>Agent 2 (Frank) &amp; Supervisor Mathew on Plan Change &amp; Promo Protection:</b> Confirmed trade-in devices qualified for <b>$350 trade-in credits per line</b>, switched <code>3372</code> and <code>4420</code> to Value 2.0, and confirmed in writing that all 5 promotions ($350 trade-in, $300 BJ's AMEX, $200 bill credit, $150 switcher, $95 trade-in) remain active.<br>
+      • <b>Supervisor Mathew on Historical Overcharge:</b> Refused to credit the Jul 17–Sep 16 Premium 2.0 overcharge (<i>"The prorated credit will be for making the change in the middle of the bill cycle, so basically for the current month... You can dispute these charges through the above Notice of Dispute link."</i>)
+    </div>
+    <div class="card">
+      <b>2026-10-12 — Reward Center Call (`800-288-9983`) &amp; Oct 14 Bill #3</b><br>
+      Reward Center stated their portal shows $250/line tied to the Jul 17 activation date and cannot override it. Bill #3 (Oct 14) posted with all 4 lines on Value 2.0 ($30), -$18.68 partial proration, and -$16.68 switcher credits, but still missing the $5.56/mo ($200) and $9.72/mo ($350) monthly credits.
+    </div>
+  </section>
+
+  <!-- TAB 4: ACTIONS -->
+  <section id="actions">
+    <h2>Action List &amp; Formal Notice of Dispute Summary</h2>
+    <div class="card">
+      <b>1. Verify &amp; Protect the 4 AMEX Reward Cards Immediately (`rewardcenter.att.com` / `800-288-9983`)</b><br>
+      Confirm exact claim expiration dates for all 4 lines so the base $1,000 ($250 × 4) is never lost to expiration while disputing the $200 ($50 × 4) BJ's offer difference.
+    </div>
+    <div class="card">
+      <b>2. Escalate Missing Monthly Credits on Installment 3/4 of 36</b><br>
+      • <b>$200/line ($5.56/line/mo × 36 = $800 total)</b> promised by Sean Eddrick (Jul 9) and noted Sep 17.<br>
+      • <b>$350/line (~$9.72/line/mo × 36 = $1,400 total)</b> trade-in promotional device credits confirmed by Frank &amp; Supervisor Mathew (Sep 18).
+    </div>
+    <div class="card">
+      <b>3. File Formal AT&amp;T Notice of Dispute (`att.com/support/how-to/notice-of-dispute/`)</b><br>
+      • <b>$99.54</b> uncredited Premium 2.0 vs. Value 2.0 overcharges (`$37.34` Jul 17–Aug 14 + `$40.00` Aug 15–Sep 14 + `$21.32` uncredited Sep 15–Oct 14 proration shortfall + `$0.88` taxes).<br>
+      • <b>$140.00</b> (`4 × $35`) activation fees charged on Bill #1 that never appeared as credits on Bills #1–#3.<br>
+      • <b>$200.00</b> (`4 × $50`) BJ's AMEX Reward Card shortfall caused by AT&amp;T's Jul 2 verification hold delaying activation to Jul 17.<br>
+      • Enforcement of the written <b>$800.00</b> (`$200 × 4`) inconvenience bill credits and <b>$350/line</b> trade-in credits.
+    </div>
+  </section>
+
+  <!-- TAB 5: REPOS -->
+  <section id="repos">
+    <h2>GitHub Repositories &amp; File Organization</h2>
+    <div class="card">
+      <b>1. Private Case Repository (Full Unredacted Evidence &amp; Agent Workspace):</b><br>
+      <a href="https://github.com/alin5647/att-iphone-purchase" target="_blank"><code>https://github.com/alin5647/att-iphone-purchase</code></a><br>
+      • <code>README.md</code> &amp; <code>CASE_ANALYSIS.md</code> — Complete financial audit &amp; discrepancy math<br>
+      • <code>bills/</code> — All 4 official PDF bills (Aug 10 cancelled account, Aug 14 Bill #1, Sep 14 Bill #2, Oct 14 Bill #3)<br>
+      • <code>transcripts/</code> — Full verbatim chat transcripts (Jul 9 Sean Eddrick, Sep 4 Crystal, Sep 17–18 Billing &amp; Supervisor Mathew)<br>
+      • <code>orders-and-proof/</code> — Order invoice PDF, Capital One Shopping + chat screenshot PNG, and video proof notes<br>
+      • <code>agents/</code> — Shared coordination space (`README.md`, `TODO.md`, `ATT-Muse-Prompt.md`) for Muse AI &amp; Andrew's AI
+    </div>
+    <div class="card">
+      <b>2. Public Website Repository (Sanitized Static Site for <code>/iphone</code>):</b><br>
+      <a href="https://github.com/alin5647/att-iphone-site" target="_blank"><code>https://github.com/alin5647/att-iphone-site</code></a><br>
+      • Hosts this sanitized dashboard (no raw PII) for <code>https://host.lhnet.dpdns.org/iphone</code> and <code>https://hostapt.lhnet.dpdns.org/iphone/</code>.
+    </div>
+  </section>
+</main>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('main section').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+</script>
+</body>
+</html>
