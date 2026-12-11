@@ -67,35 +67,36 @@
 <header>
   <h1>AT&amp;T 4-Line iPhone Purchase — Case &amp; Billing Tracker</h1>
   <div class="sub">
-    Account <code>****7290</code> (4 Lines Activated Jul 17, 2026) · Replacement Order <code>56-812000074994457</code> · Audited through Bill #4 (Nov 14, 2026) · Current Balance: <code>$0.00</code>
+    Account <code>****7290</code> (4 Lines Activated Jul 17, 2026) · Replacement Order <code>56-812000074994457</code> · Audited through Bill #4 (Nov 14, 2026) · Updated Dec 10, 2026 · Current Balance: <code>$0.00</code>
   </div>
 </header>
 
 <div class="statrow">
-  <div class="stat b">
-    <b>$239.54</b>
-    <span>Direct Bill Overcharges ($99.54 Plan Diff + $140 Activation Fees)</span>
+  <div class="stat g">
+    <b>$1,900.00</b>
+    <span>Confirmed Rebates Secured ($1,000 BJ's AMEX Mailed + $900 Capital One Shopping Confirmed)</span>
   </div>
   <div class="stat w">
-    <b>$200.00</b>
-    <span>BJ's AMEX Reward Shortfall ($250×4 shown vs $300×4 promised)</span>
-  </div>
-  <div class="stat b">
-    <b>$800.00</b>
-    <span>Promised $200/line Bill Credits ($5.56/mo × 36) Not Yet Posting</span>
-  </div>
-  <div class="stat w">
-    <b>$1,400.00</b>
-    <span>$350/line Trade-In Promo Credits (~$9.72/mo × 36) Not Yet Posting</span>
+    <b>$3,733.24</b>
+    <span>Est. 4-Device AT&amp;T Payoff (2× $888.87 Air + 2× $977.75 17 Pro; 32/36 left)</span>
   </div>
   <div class="stat g">
-    <b>$600.00</b>
-    <span>Switcher Promo ($150/line, -$4.17/mo) Active &amp; Posting (4/36)</span>
+    <b>$3,200.00</b>
+    <span>T-Mobile Keep &amp; Switch Eligible ($800 × 4 lines; &gt;90d &amp; iPhone 17/Air eligible)</span>
+  </div>
+  <div class="stat g">
+    <b>$88.09</b>
+    <span>Est. Net Cost for All 4 iPhones ($22.02/ea after tax, bills, payoff &amp; $5,100 rebates)</span>
+  </div>
+  <div class="stat b">
+    <b>$439.54</b>
+    <span>Past AT&amp;T Direct Cash Claims ($99.54 Plan + $140 Act Fees + $200 BJ's Shortfall)</span>
   </div>
 </div>
 
 <nav>
   <button class="on" onclick="showTab('overview', this)">Overview &amp; Promos</button>
+  <button onclick="showTab('exit', this)">Exit, Payoff &amp; T-Mobile</button>
   <button onclick="showTab('bills', this)">Bill-by-Bill Audit</button>
   <button onclick="showTab('timeline', this)">Timeline &amp; Chats</button>
   <button onclick="showTab('actions', this)">Action List &amp; Dispute</button>
@@ -150,6 +151,12 @@
           <td><b>6. Switcher Promo ($150/line)</b><br><span class="badge b-ok">ACTIVE (4 OF 36)</span></td>
           <td><b>$150/line over 36 mos (-$4.17/line/mo)</b> switcher bill credit.</td>
           <td>Posting properly on all 4 lines: <b>-$16.68</b> (Bill #1), <b>-$16.67</b> (Bill #2), <b>-$16.68</b> (Bill #3), <b>-$16.68</b> (Bill #4 — 4 of 36).</td>
+          <td class="num">$0.00</td>
+        </tr>
+        <tr>
+          <td><b>7. Capital One Shopping Cashback</b><br><span class="badge b-ok">CONFIRMED ($900)</span></td>
+          <td>Activated at Jul 9 checkout (screenshot &amp; video proof on file).</td>
+          <td><b>$900.00 confirmed</b> as of Dec 10, 2026.</td>
           <td class="num">$0.00</td>
         </tr>
       </tbody>
@@ -207,11 +214,178 @@
         </tr>
       </tbody>
     </table>
+
+    <h3>Total Cash Flow &amp; Net Cost Summary (Through AT&amp;T Exit)</h3>
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Details</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Upfront Sales Tax (Jul 9)</b></td>
+          <td>Order <code>56-812000074994457</code></td>
+          <td class="num">+$381.08</td>
+        </tr>
+        <tr>
+          <td><b>Bills #1–#4 Net Cash Paid</b></td>
+          <td>$281.11 + $287.39 + $228.24 + $277.03 ($1,453.77 gross − $380.00 trade-in)</td>
+          <td class="num">+$1,073.77</td>
+        </tr>
+        <tr>
+          <td><b>Est. 4-Device Payoff (After 4/36)</b></td>
+          <td>2× $888.87 (Air) + 2× $977.75 (17 Pro)</td>
+          <td class="num">+$3,733.24</td>
+        </tr>
+        <tr>
+          <td><b>Gross AT&amp;T Cash Outflow</b></td>
+          <td>Excludes future T-Mobile monthly service</td>
+          <td class="num"><b>$5,188.09</b></td>
+        </tr>
+        <tr>
+          <td><b>BJ's AMEX Reward Cards</b></td>
+          <td>4 × $250 claimed Oct 26, mailed Nov 1</td>
+          <td class="num" style="color:var(--good)">-$1,000.00</td>
+        </tr>
+        <tr>
+          <td><b>Capital One Shopping Cashback</b></td>
+          <td>Confirmed Dec 10, 2026</td>
+          <td class="num" style="color:var(--good)">-$900.00</td>
+        </tr>
+        <tr>
+          <td><b>Net Cost Before T-Mobile K&amp;S</b></td>
+          <td>$822.02 per iPhone</td>
+          <td class="num"><b>$3,288.09</b></td>
+        </tr>
+        <tr>
+          <td><b>T-Mobile Keep &amp; Switch (Projected)</b></td>
+          <td>4 × $800 virtual prepaid Mastercard</td>
+          <td class="num" style="color:var(--good)">-$3,200.00</td>
+        </tr>
+        <tr>
+          <td><b>Projected Net Cost (All 4 iPhones)</b></td>
+          <td><b>$22.02/phone</b> ($71.41 total if Switcher 5 -$16.68 posts; before any $439.54 AT&amp;T dispute recovery)</td>
+          <td class="num" style="color:var(--good)"><b>$88.09</b></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- TAB 2: EXIT, PAYOFF & T-MOBILE -->
+  <section id="exit">
+    <h2>AT&amp;T Exit, Proration (12/11), Device Payoff &amp; T-Mobile Keep &amp; Switch</h2>
+
+    <div class="card">
+      <b>Dec 11 Transfer-Out Proration &amp; Final Bill Analysis:</b><br>
+      • <b>Current Cycle (<code>Nov 15 – Dec 14, 2026</code>, 30 days):</b> Already <b>paid in full</b> via Bill #4 ($120.00 plan + $27.12 standard fees/taxes = $147.12, plus $0.61 roaming tax on <code>1996</code>).<br>
+      • <b>AT&amp;T No-Proration Policy:</b> AT&amp;T does <b>not</b> prorate final wireless bills upon cancellation or port-out (including in NY). Porting out on Dec 11 (or any date through Dec 14) incurs <b>$0.00 new AT&amp;T service charges</b> (assuming no unbilled roaming), and yields a <b>$0.00 prorated refund</b> for the 3 unused days Dec 12–14 ($12.00 plan / $14.71 w/ taxes sunk).<br>
+      • <b>Critical Cycle Deadline (Dec 14):</b> All 4 lines must port out before midnight <b>Dec 14, 2026</b>. Slipping into <b>Dec 15</b> triggers a full non-prorated advance month (<code>Dec 15 – Jan 14</code>) of <b>~$147.12</b>.<br>
+      • <b>Optimal Timing:</b> Because Dec 11–14 morning all cost $0.00 extra AT&amp;T service, <b>do NOT port out locked on 12/11</b>. Pay off 12/11 → wait 24–48 hrs for AT&amp;T unlock (12/12–12/13) → port all 4 lines out <b>12/13 or 12/14 morning</b>.
+    </div>
+
+    <h3>Estimated Device Payoff &amp; Keep &amp; Switch Coverage</h3>
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Line</th>
+          <th>Device</th>
+          <th>Financed</th>
+          <th>Paid (4/36)</th>
+          <th>Est. Payoff (32/36)</th>
+          <th>T-Mobile K&amp;S Cap</th>
+          <th>Out-of-Pocket Above Cap</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">***-***-1996</td>
+          <td>iPhone Air 256GB (Light Gold)</td>
+          <td class="num">$999.99</td>
+          <td class="num">$111.12</td>
+          <td class="num"><b>$888.87</b></td>
+          <td class="num">$800.00</td>
+          <td class="num">$88.87</td>
+        </tr>
+        <tr>
+          <td class="num">***-***-3372</td>
+          <td>iPhone 17 Pro 256GB (Silver)</td>
+          <td class="num">$1,099.99</td>
+          <td class="num">$122.24</td>
+          <td class="num"><b>$977.75</b></td>
+          <td class="num">$800.00</td>
+          <td class="num">$177.75</td>
+        </tr>
+        <tr>
+          <td class="num">***-***-0285</td>
+          <td>iPhone 17 Pro 256GB (Cosmic Orange)</td>
+          <td class="num">$1,099.99</td>
+          <td class="num">$122.24</td>
+          <td class="num"><b>$977.75</b></td>
+          <td class="num">$800.00</td>
+          <td class="num">$177.75</td>
+        </tr>
+        <tr>
+          <td class="num">***-***-4420</td>
+          <td>iPhone Air 256GB (Space Black)</td>
+          <td class="num">$999.99</td>
+          <td class="num">$111.12</td>
+          <td class="num"><b>$888.87</b></td>
+          <td class="num">$800.00</td>
+          <td class="num">$88.87</td>
+        </tr>
+        <tr>
+          <td><b>Total</b></td>
+          <td>4 Devices (146 days active as of Dec 10)</td>
+          <td class="num"><b>$4,199.96</b></td>
+          <td class="num"><b>$466.72</b></td>
+          <td class="num"><b>$3,733.24</b></td>
+          <td class="num"><b>$3,200.00</b></td>
+          <td class="num"><b>$533.24</b></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="card">
+      <b>Installment 5 Nuance:</b> Installment 5 of 36 ($116.68, dated Nov 17) fell inside the current cycle. AT&amp;T's portal may collect all 32 remaining installments ($3,733.24) upfront, or collect 31 ($3,616.56) upfront + $116.68 on the final Dec 14 bill — total principal owed is still <b>$3,733.24</b>. If Switcher Promo 5 (-$16.68) posts before exit, the final bill nets to <b>$3,716.56</b>. Even after Installment 5 ($861.09 / $947.19), all 4 phones remain above T-Mobile's $800/line cap ($3,200.00 total).
+    </div>
+
+    <h3>Next Steps Playbook (Remote Overseas Unlock + Keep &amp; Switch)</h3>
+    <div class="card">
+      <b>1. Capture Pre-Payoff Proof (Before Paying Off or Porting):</b><br>
+      Download Bill #4 PDF and take screenshots of myAT&amp;T installment details for all 4 lines showing carrier, phone number, device model, remaining balance, and 4+ installments paid. T-Mobile requires 1 upload per line.
+    </div>
+    <div class="card">
+      <b>2. Pay Off $3,733.24 &amp; Wait 24–48 Hours:</b><br>
+      Pay off all 4 installment plans in myAT&amp;T on Dec 11 (use a credit card to float the balance until T-Mobile's ~$15-day virtual Mastercard arrives). Wait 24–48 hours for AT&amp;T's backend to clear the $0 balance.
+    </div>
+    <div class="card">
+      <b>3. Remote Unlock All 4 IMEIs (Including 2 Overseas Lines):</b><br>
+      Submit all 4 IMEIs at <code>att.com/deviceunlock</code> (click email confirmation link within 24 hrs). Once approved, Apple's activation servers push the unlock over <b>Wi-Fi</b> — no US SIM or physical return needed. Reboot the overseas phones and check <b>Settings &gt; General &gt; About &gt; Carrier Lock</b> for <b>"No SIM restrictions"</b>. Fallback if stuck: install a cheap/free local or travel eSIM over Wi-Fi to force an activation server handshake; last resort: iCloud backup + erase/restore on Wi-Fi.
+    </div>
+    <div class="card">
+      <b>4. Port All 4 Numbers to a Brand-New T-Mobile Account (By Dec 13–14 Morning):</b><br>
+      Open a <b>brand-new</b> T-Mobile postpaid account on a qualifying plan (e.g., <i>Experience More</i> / <i>Experience Beyond</i>; check Costco/Sam's Club kiosk for waived $35×4 activation fees + stackable member gift cards). Request AT&amp;T Number Transfer PIN (dial <code>*PORT</code> / <code>*7678</code> or use myAT&amp;T) and port all 4 numbers. <b>Never manually cancel AT&amp;T</b> — porting out automatically closes the lines.
+    </div>
+    <div class="card">
+      <b>5. Overseas eSIM Provisioning &amp; Keep &amp; Switch IMEI Rules:</b><br>
+      Bind each T-Mobile line to the exact financed IMEI/EID from AT&amp;T (no cross-swapping). Keep the 2 overseas phones on stable Wi-Fi, do not volunteer overseas location to frontline reps, and keep a local data eSIM active for travel data. Note T-Mobile's domestic-first ToS and do not swap IMEIs during the ~15-day Keep &amp; Switch audit.
+    </div>
+    <div class="card">
+      <b>6. Submit Keep &amp; Switch &amp; Post-Port AT&amp;T Dispute:</b><br>
+      Submit all 4 claims at <code>promotions.t-mobile.com</code> within 30 days of activation ($800×4 = $3,200 virtual prepaid Mastercard in ~15 days). Verify final AT&amp;T bill hits $0.00, then pursue the <b>$439.54</b> past direct cash claims ($99.54 plan + $140 act fees + $200 BJ's shortfall) via AT&amp;T Notice of Dispute / FCC.
+    </div>
   </section>
 
   <!-- TAB 2: BILLS -->
   <section id="bills">
     <h2>Bill-by-Bill Financial Audit (Bills #1 – #4)</h2>
+
+    <div class="card">
+      <b>4-Bill Cumulative Summary:</b><br>
+      Total Gross Billed: <b>$1,453.77</b> ($727.98 plans + $140.00 activation fees − $66.71 switcher credits + $32.86 roaming + $466.72 4 installments + $152.93 fees/taxes) − <b>$380.00</b> upfront trade-in credits = <b>$1,073.77 Net Cash Paid</b>.
+    </div>
 
     <div class="card">
       <b>Why Bill #3's Prorated Credit Was Short by $21.32:</b><br>
@@ -514,26 +688,32 @@
       <b>2026-11-14 &amp; 12-03 — Bill #4 Issued ($277.03) &amp; Paid via AutoPay</b><br>
       Installment 4 of 36 posted with Switcher Promo (-$16.68) and $29.30 international roaming on line <code>1996</code> (Oct 19), paid Dec 3 via AutoPay (current balance $0.00). Still <b>missing</b> the $5.56/mo ($200) credit, $9.72/mo ($350) trade-in credit, $140 activation fee credit, and $99.54 plan overcharge credit.
     </div>
+    <div class="card">
+      <b>2026-12-10 — Capital One Shopping $900 Confirmed &amp; T-Mobile Exit Plan</b><br>
+      Capital One Shopping <b>$900.00</b> cashback confirmed. Audited 12/11 transfer-out proration ($0.00 new service fee through Dec 14; $0.00 refund on 3 unused days; Dec 15 cliff ~$147.12), estimated 4-device payoff (<b>$3,733.24</b>), and mapped remote overseas unlock + T-Mobile Keep &amp; Switch ($3,200.00) sequence for Dec 11–14.
+    </div>
   </section>
 
   <!-- TAB 4: ACTIONS -->
   <section id="actions">
     <h2>Action List &amp; Formal Notice of Dispute Summary</h2>
     <div class="card">
-      <b>1. Base $1,000 BJ's AMEX Secured — Dispute Remaining $200.00 Shortfall</b><br>
-      All four $250 AMEX cards were claimed Oct 26 and mailed Nov 1, 2026 (no longer at risk of expiring). Include the <b>$200.00 ($50 × 4)</b> BJ's offer difference in the Notice of Dispute.
+      <b>1. Immediate Dec 10–14 Exit &amp; Unlock Sequence (Before Dec 14 Midnight)</b><br>
+      • Download Bill #4 PDF &amp; screenshot myAT&amp;T installment details for all 4 lines.<br>
+      • Pay off <b>$3,733.24</b> on Dec 11 → wait 24–48 hrs → unlock all 4 IMEIs at <code>att.com/deviceunlock</code> (verify <i>"No SIM restrictions"</i> over Wi-Fi on the 2 overseas phones).<br>
+      • Request AT&amp;T Transfer PIN (<code>*PORT</code>) and port all 4 numbers to a brand-new T-Mobile account by <b>Dec 13–14 morning</b> (before Dec 15 triggers ~$147.12).
     </div>
     <div class="card">
-      <b>2. Escalate Missing Monthly Credits (Still Missing on Installment 4 of 36)</b><br>
-      • <b>$200/line ($5.56/line/mo × 36 = $800 total)</b> promised by Sean Eddrick (Jul 9) and noted Sep 17 — <b>$88.89 missed across Bills 1–4</b>.<br>
-      • <b>$350/line (~$9.72/line/mo × 36 = $1,400 total)</b> trade-in promotional device credits confirmed by Frank &amp; Supervisor Mathew (Sep 18) — <b>~$155.56 missed across Bills 1–4</b>.
+      <b>2. Submit T-Mobile Keep &amp; Switch ($3,200.00)</b><br>
+      • Upload the 4 saved Bill #4 PDFs/screenshots at <code>promotions.t-mobile.com</code> within 30 days of activation ($800 × 4 = $3,200 virtual prepaid Mastercard in ~15 days).<br>
+      • Keep each line on its exact financed IMEI until the rebate is approved.
     </div>
     <div class="card">
-      <b>3. File Formal AT&amp;T Notice of Dispute (`att.com/support/how-to/notice-of-dispute/`)</b><br>
-      • <b>$99.54</b> uncredited Premium 2.0 vs. Value 2.0 overcharges (`$37.34` Jul 17–Aug 14 + `$40.00` Aug 15–Sep 14 + `$21.32` uncredited Sep 15–Oct 14 proration shortfall + `$0.88` taxes).<br>
-      • <b>$140.00</b> (`4 × $35`) activation fees charged on Bill #1 that never appeared as credits on Bills #1–#4.<br>
-      • <b>$200.00</b> (`4 × $50`) BJ's AMEX Reward Card shortfall caused by AT&amp;T's Jul 2 verification hold delaying activation to Jul 17.<br>
-      • Enforcement of the written <b>$800.00</b> (`$200 × 4`) inconvenience bill credits and <b>$350/line</b> trade-in credits.
+      <b>3. Post-Port Historical AT&amp;T Notice of Dispute ($439.54 Direct Cash Claims)</b><br>
+      File at <code>att.com/support/how-to/notice-of-dispute/</code> (or FCC) <b>only after</b> unlock and port-out complete cleanly. Note: future 36-month bill credits ($800 inconvenience + $1,400 trade-in) are forfeited in exchange for immediate $3,200 Keep &amp; Switch.<br>
+      • <b>$99.54</b> uncredited Premium 2.0 vs. Value 2.0 overcharges.<br>
+      • <b>$140.00</b> (<code>4 × $35</code>) activation fees never credited on Bills #1–#4.<br>
+      • <b>$200.00</b> (<code>4 × $50</code>) BJ's AMEX Reward Card shortfall.
     </div>
   </section>
 
